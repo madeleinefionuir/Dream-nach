@@ -137,7 +137,7 @@ footer {
 header {
   background-image:
     linear-gradient(rgba(14, 14, 15, 0.5), rgba(14, 14, 15, 0.5)),
-    url("../images/asphalt.jpg");
+    url("../images/asphalt.png");
   background-size: cover;
   background-position: center;
   padding: 3rem 1rem 2.5rem;
