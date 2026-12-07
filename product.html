@@ -11,14 +11,134 @@
   <header id="site-header"></header>
 
   <main>
-    <div id="product-detail">
-      <!-- the selected piece will appear here -->
-    </div>
+    <div id="product-detail"><p>Loading...</p></div>
     <p><a href="shop.html">&larr; Back to shop</a></p>
   </main>
 
   <footer id="site-footer"></footer>
 
+  <div id="lightbox" class="lightbox" hidden>
+    <img id="lightbox-img" src="" alt="">
+    <button class="btn lightbox-close" id="lightbox-close" aria-label="Close">Close</button>
+  </div>
+
   <script src="assets/js/layout.js"></script>
+  <script>
+    var CURRENCY = "€";
+    var box = document.getElementById("product-detail");
+    var id = new URLSearchParams(location.search).get("id");
+
+    var lightbox = document.getElementById("lightbox");
+    var lightboxImg = document.getElementById("lightbox-img");
+
+    function openLightbox(src, alt) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt;
+      lightbox.hidden = false;
+    }
+    function closeLightbox() { lightbox.hidden = true; }
+
+    lightbox.onclick = closeLightbox;
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    function getCart() {
+      try { return JSON.parse(localStorage.getItem("cart")) || []; }
+      catch (e) { return []; }
+    }
+
+    function line(label, value) {
+      if (!value) return null;
+      var p = document.createElement("p");
+      p.textContent = label + ": " + value;
+      return p;
+    }
+
+    fetch("data/products.json")
+      .then(function (r) { return r.json(); })
+      .then(function (products) {
+        var p = products.filter(function (x) { return x.id === id; })[0];
+        if (!p) {
+          box.innerHTML = "<p>We couldn't find that piece.</p>";
+          return;
+        }
+        document.title = p.title + " | Mad Shopiee";
+        box.innerHTML = "";
+        box.className = "product";
+
+        // Pictures: click any to enlarge
+        var gallery = document.createElement("div");
+        gallery.className = "product-gallery";
+        p.images.forEach(function (src) {
+          var img = document.createElement("img");
+          img.src = src;
+          img.alt = p.title;
+          img.className = "zoomable";
+          img.onclick = function () { openLightbox(src, p.title); };
+          gallery.appendChild(img);
+        });
+        box.appendChild(gallery);
+
+        // Details
+        var info = document.createElement("div");
+        info.className = "product-info";
+
+        var h1 = document.createElement("h1");
+        h1.textContent = p.title;
+        info.appendChild(h1);
+
+        var price = document.createElement("p");
+        price.className = "product-price";
+        price.textContent = p.sold ? "Sold" : CURRENCY + p.price;
+        info.appendChild(price);
+
+        [line("Era", p.era), line("Size", p.size_label),
+         line("Measurements", p.measurements), line("Condition", p.condition)]
+          .forEach(function (el) { if (el) info.appendChild(el); });
+
+        if (p.description) {
+          var d = document.createElement("p");
+          d.textContent = p.description;
+          info.appendChild(d);
+        }
+
+        // Add to cart
+        if (!p.sold) {
+          var btn = document.createElement("button");
+          btn.className = "btn btn-cart";
+
+          var link = document.createElement("a");
+          link.href = "cart.html";
+          link.className = "cart-link";
+          link.textContent = "View cart \u2192";
+          link.hidden = true;
+
+          function markInCart() {
+            btn.textContent = "In your cart";
+            btn.disabled = true;
+            link.hidden = false;
+          }
+
+          var inCart = getCart().some(function (x) { return x.id === p.id; });
+          if (inCart) { markInCart(); } else { btn.textContent = "Add to cart"; }
+
+          btn.onclick = function () {
+            var cart = getCart();
+            cart.push({ id: p.id, title: p.title, price: p.price });
+            try { localStorage.setItem("cart", JSON.stringify(cart)); } catch (e) {}
+            markInCart();
+          };
+
+          info.appendChild(btn);
+          info.appendChild(link);
+        }
+
+        box.appendChild(info);
+      })
+      .catch(function () {
+        box.innerHTML = "<p>This piece couldn't load. Please try again later.</p>";
+      });
+  </script>
 </body>
 </html>
