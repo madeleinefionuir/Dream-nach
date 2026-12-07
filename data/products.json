@@ -1,1 +1,16 @@
-product
+[
+  {
+    "id": "OPEC",
+    "title": "Product test",
+    "price": 65,
+    "era": "1980s",
+    "size_label": "M",
+    "measurements": "Chest 56cm, length 62cm, sleeve 58cm",
+    "condition": "Very good, light fading at the cuffs",
+    "description": "Heavy washed denim with brass buttons. Boxy fit.",
+    "images": [
+      "OPEC"
+    ],
+    "sold": false
+  }
+]
