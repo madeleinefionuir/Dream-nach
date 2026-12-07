@@ -1,6 +1,6 @@
 [
   {
-    "id": "OPEC.jpg",
+    "id": "OPEC",
     "title": "Product test",
     "price": 65,
     "era": "1980s",
@@ -9,7 +9,7 @@
     "condition": "Very good, light fading at the cuffs",
     "description": "Heavy washed denim with brass buttons. Boxy fit.",
     "images": [
-      "OPEC"
+      "assets/images/OPEC.jpg"
     ],
     "sold": false
   }
