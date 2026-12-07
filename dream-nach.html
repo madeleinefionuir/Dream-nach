@@ -8,17 +8,7 @@
 </head>
 <body>
 
-  <header>
-    <a href="index.html" class="logo">Mad Shopiee</a>
-    <nav>
-      <a href="shop.html">Shop</a>
-      <a href="dream-nach.html">Dream-nach</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="policies.html">Policies</a>
-      <a href="cart.html">Cart</a>
-    </nav>
-  </header>
+  <header id="site-header"></header>
 
   <main>
     <h1 class="logo">Dream-nach</h1>
@@ -33,16 +23,15 @@
     </div>
   </main>
 
-  <footer>
-    <p>A shop ran by an experimentalist</p>
-  </footer>
+  <footer id="site-footer"></footer>
 
+  <script src="assets/js/layout.js"></script>
   <script>
     // Add your picture file names here, in the order you want them
     var slides = [
-      "assets/img/dream-nach/01.jpg",
-      "assets/img/dream-nach/02.jpg",
-      "assets/img/dream-nach/03.jpg"
+      "assets/images/dream-nach/01.jpg",
+      "assets/images/dream-nach/02.jpg",
+      "assets/images/dream-nach/03.jpg"
     ];
 
     var current = 0;
@@ -63,11 +52,10 @@
       if (e.key === "ArrowLeft") show(current - 1);
     });
 
-    // Optional: auto-advance every 5 seconds
+    // Auto-advance every 5 seconds
     setInterval(function () { show(current + 1); }, 5000);
 
     show(0);
   </script>
-
 </body>
 </html>
