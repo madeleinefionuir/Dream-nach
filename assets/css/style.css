@@ -200,3 +200,31 @@ footer {
   text-align: center;
   font-size: 0.8rem;
 }
+/* Name rises out of the asphalt, letter by letter */
+header .logo.intro .ch {
+  display: inline-block;
+  animation: emerge 2.2s ease-out both;
+  animation-delay: calc(var(--i) * 0.16s + 0.6s);
+}
+
+@keyframes emerge {
+  0% {
+    color: #1b1b1c;
+    opacity: 0;
+    filter: blur(16px);
+    transform: translateY(0.12em) scale(1.08);
+    text-shadow: none;
+  }
+  45% {
+    color: #4a4a4c;
+    opacity: 1;
+    filter: blur(7px);
+  }
+  100% {
+    color: var(--chalk);
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+  }
+}
