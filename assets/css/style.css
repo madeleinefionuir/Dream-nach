@@ -228,3 +228,36 @@ header .logo.intro .ch {
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
   }
 }
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 2px solid var(--chalk);
+  padding: 0.75rem;
+  text-decoration: none;
+  color: var(--chalk);
+}
+.card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+.card:hover img { filter: none; }
+.card:hover { background: var(--chalk); color: var(--asphalt); }
+.card-title { font-size: 0.9rem; }
+.card-price { font-weight: 500; }
+.card.sold { opacity: 0.5; }
+
+.product {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+.product-gallery { display: flex; flex-direction: column; gap: 1rem; }
+.product-gallery img { width: 100%; border: 2px solid var(--chalk); }
+.product-info p { margin: 0 0 1rem; }
+.product-price { font-size: 1.4rem; }
+@media (max-width: 40rem) { .product { grid-template-columns: 1fr; } }
