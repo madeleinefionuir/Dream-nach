@@ -134,3 +134,15 @@ footer {
   text-align: center;
   font-size: 0.8rem;
 }
+header {
+  background-image:
+    linear-gradient(rgba(14, 14, 15, 0.5), rgba(14, 14, 15, 0.5)),
+    url("../images/asphalt.jpg");
+  background-size: cover;
+  background-position: center;
+  padding: 3rem 1rem 2.5rem;
+}
+
+header .logo {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
