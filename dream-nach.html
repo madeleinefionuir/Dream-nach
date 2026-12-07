@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dream-nach | Mad Shopiee</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Mad Shopiee</a>
+    <nav>
+      <a href="shop.html">Shop</a>
+      <a href="dream-nach.html">Dream-nach</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="policies.html">Policies</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="logo">Dream-nach</h1>
+
+    <div class="slideshow">
+      <img id="slide" src="" alt="">
+      <div class="slide-controls">
+        <button class="btn" id="prev">&larr;</button>
+        <span id="counter"></span>
+        <button class="btn" id="next">&rarr;</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>A shop ran by an experimentalist</p>
+  </footer>
+
+  <script>
+    // Add your picture file names here, in the order you want them
+    var slides = [
+      "assets/img/dream-nach/01.jpg",
+      "assets/img/dream-nach/02.jpg",
+      "assets/img/dream-nach/03.jpg"
+    ];
+
+    var current = 0;
+    var img = document.getElementById("slide");
+    var counter = document.getElementById("counter");
+
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      img.src = slides[current];
+      counter.textContent = (current + 1) + " / " + slides.length;
+    }
+
+    document.getElementById("next").onclick = function () { show(current + 1); };
+    document.getElementById("prev").onclick = function () { show(current - 1); };
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") show(current + 1);
+      if (e.key === "ArrowLeft") show(current - 1);
+    });
+
+    // Optional: auto-advance every 5 seconds
+    setInterval(function () { show(current + 1); }, 5000);
+
+    show(0);
+  </script>
+
+</body>
+</html>
