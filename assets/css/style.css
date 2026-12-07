@@ -96,8 +96,67 @@ main { flex: 1; padding: 2rem; }
   padding-bottom: 0.4rem;
 }
 
-.hero { text-align: center; padding: 6rem 1rem; }
-.hero p { margin: 1rem 0 2rem; }
+/* Homepage: full-width picture behind the content */
+main.home {
+  padding: 0;
+  display: flex;
+}
+
+.hero {
+  position: relative;
+  flex: 1;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* The picture, made partly transparent */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/asphalt2.webp") center / cover no-repeat;
+  opacity: 0.55;
+}
+
+.hero > * { position: relative; }
+
+.hero p {
+  margin: 0 0 2rem;
+  font-size: 1.1rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+/* Flashing yellow button */
+.btn-flash {
+  border-color: var(--line);
+  color: var(--asphalt);
+  background: var(--line);
+  font-size: 1.1rem;
+  padding: 1rem 2rem;
+  animation: flash 1.2s steps(1) infinite;
+}
+
+@keyframes flash {
+  0%   { background: var(--line); color: var(--asphalt); }
+  50%  { background: var(--asphalt); color: var(--line); }
+}
+
+.btn-flash:hover {
+  animation: none;
+  background: var(--chalk);
+  border-color: var(--chalk);
+  color: var(--asphalt);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-flash { animation: none; }
+}
 
 #product-grid {
   display: grid;
@@ -140,13 +199,4 @@ footer {
   border-top: 2px solid var(--chalk);
   text-align: center;
   font-size: 0.8rem;
-}
-.hero-img {
-  display: block;
-  width: 100%;
-  max-width: 40rem;
-  max-height: 60vh;
-  object-fit: cover;
-  margin: 0 auto 2rem;
-  border: 2px solid var(--chalk);
 }
