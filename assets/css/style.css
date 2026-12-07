@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Space+Mono&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Pirata+One&family=Space+Mono&display=swap");
 
 :root {
   --asphalt: #0e0e0f;
@@ -23,8 +23,9 @@ body {
   letter-spacing: 0.08em;
 }
 
+/* Gothic lettering for the shop name and big headings */
 .logo {
-  font-family: "Pinyon Script", "Snell Roundhand", "Brush Script MT", cursive;
+  font-family: "UnifrakturMaguntia", "Pirata One", "Old English Text MT", serif;
   text-transform: none;
   letter-spacing: 0;
 }
@@ -48,24 +49,65 @@ a { color: var(--chalk); }
 }
 .btn:hover { background: var(--chalk); color: var(--asphalt); }
 
+/* Header: shop name, big, centred */
 header {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding: 1.2rem 2rem;
+  padding: 2rem 1rem 1.5rem;
   border-bottom: 2px solid var(--chalk);
 }
-header .logo { font-size: 2.4rem; color: var(--chalk); text-decoration: none; }
+header .logo {
+  font-size: clamp(3.5rem, 13vw, 8rem);
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  color: var(--chalk);
+}
 
-nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-nav a { color: var(--chalk); text-decoration: none; font-size: 0.85rem; padding: 0.2rem 0.4rem; }
+/* Menu (lives in the footer) */
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+nav a {
+  color: var(--chalk);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.3rem 0.6rem;
+}
 nav a:hover { background: var(--chalk); color: var(--asphalt); }
 
 main { flex: 1; padding: 2rem; }
 .page { max-width: 46rem; margin: 0 auto; width: 100%; }
-.page h2 { margin-top: 2rem; font-size: 1rem; border-bottom: 2px solid var(--chalk); padding-bottom:
+.page h2 {
+  margin-top: 2rem;
+  font-size: 1rem;
+  border-bottom: 2px solid var(--chalk);
+  padding-bottom: 0.4rem;
+}
+
+.hero { text-align: center; padding: 6rem 1rem; }
+.hero p { margin: 1rem 0 2rem; }
+
+#product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+
+.cart-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 2px solid var(--chalk);
+}
+
+/* Dream-nach slideshow */
 .slideshow { max-width: 56rem; margin: 2rem auto; text-align: center; }
 .slideshow img {
   width: 100%;
@@ -79,4 +121,16 @@ main { flex: 1; padding: 2rem; }
   justify-content: space-between;
   align-items: center;
   margin-top: 1rem;
+}
+
+/* Footer: menu + tagline */
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 2rem 1rem;
+  border-top: 2px solid var(--chalk);
+  text-align: center;
+  font-size: 0.8rem;
 }
