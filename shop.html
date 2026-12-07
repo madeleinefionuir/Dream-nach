@@ -11,14 +11,51 @@
   <header id="site-header"></header>
 
   <main>
-    <h1 class="logo">Shop</h1>
-    <div id="product-grid">
-      <!-- products will appear here -->
-    </div>
+    <h1>Shop</h1>
+    <div id="product-grid"><p>Loading...</p></div>
   </main>
 
   <footer id="site-footer"></footer>
 
   <script src="assets/js/layout.js"></script>
+  <script>
+    var CURRENCY = "€";
+    var grid = document.getElementById("product-grid");
+
+    fetch("data/products.json")
+      .then(function (r) { return r.json(); })
+      .then(function (products) {
+        grid.innerHTML = "";
+        if (products.length === 0) {
+          grid.innerHTML = "<p>Nothing here yet. Check back soon.</p>";
+          return;
+        }
+        products.forEach(function (p) {
+          var card = document.createElement("a");
+          card.className = "card" + (p.sold ? " sold" : "");
+          card.href = "product.html?id=" + encodeURIComponent(p.id);
+
+          var img = document.createElement("img");
+          img.src = p.images[0];
+          img.alt = p.title;
+          card.appendChild(img);
+
+          var title = document.createElement("span");
+          title.className = "card-title";
+          title.textContent = p.title;
+          card.appendChild(title);
+
+          var price = document.createElement("span");
+          price.className = "card-price";
+          price.textContent = p.sold ? "Sold" : CURRENCY + p.price;
+          card.appendChild(price);
+
+          grid.appendChild(card);
+        });
+      })
+      .catch(function () {
+        grid.innerHTML = "<p>The shop couldn't load. Please try again later.</p>";
+      });
+  </script>
 </body>
 </html>
