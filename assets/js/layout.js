@@ -41,7 +41,7 @@
         '<a href="about.html">About</a>' +
         '<a href="contact.html">Contact</a>' +
         '<a href="policies.html">Policies</a>' +
-        '<a href="cart.html">Cart</a>' +
+        '<a href="cart.html">Cart <span data-cart-count hidden></span></a>' + 
       '</nav>' +
       '<p>A shop in a shed in Dream-NACH.</p>';
   }
