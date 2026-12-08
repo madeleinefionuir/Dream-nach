@@ -1,74 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cart | Dream-nach</title>
-  <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
+/* Dream-nach - assets/js/layout.js
+ * Fills <header id="site-header"> and <footer id="site-footer"> on every page.
+ * Edit the name, menu or accepted payments once here and it changes everywhere.
+ */
+(function () {
+  var SHOP_NAME = "Dream-nach";
 
-  <header>
-    <a href="index.html" class="logo">Dream-nach</a>
-  </header>
+  var MENU = [
+    ["shop.html", "Shop"],
+    ["dream-nach.html", "Dream-nach"],
+    ["about.html", "About"],
+    ["contact.html", "Contact"],
+    ["policies.html", "Policies"],
+    ["cart.html", "Cart"]
+  ];
 
-  <main class="page">
-    <h1>Cart</h1>
-    <div id="cart-items"></div>
-    <p id="cart-total"></p>
-  </main>
+  // Shown in the footer. Only list what you have really set up in cart.js / Stripe.
+  var PAYMENTS = ["Card", "Apple Pay", "Google Pay", "PayPal", "Bank transfer", "Revolut"];
 
-  <footer>
-    <p>A shop in a shed </p>
-     <nav>
-      <a href="shop.html">Shop</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="policies.html">Policies</a>
-      <a href="cart.html">Cart</a>
-    </nav>
-  </footer>
+  var header = document.getElementById("site-header");
+  var footer = document.getElementById("site-footer");
+  var current = location.pathname.split("/").pop() || "index.html";
 
-  <script>
-    var cart = [];
+  if (header) {
+    var play = true;
+
+    // Only play once per visit
     try {
-      cart = JSON.parse(localStorage.getItem("cart")) || [];
-    } catch (e) {
-      cart = [];
-    }
-
-    var itemsEl = document.getElementById("cart-items");
-    var totalEl = document.getElementById("cart-total");
-
-    function render() {
-      if (cart.length === 0) {
-        itemsEl.innerHTML = "<p>Your cart is empty.</p>";
-        totalEl.textContent = "";
-        return;
+      if (sessionStorage.getItem("introSeen")) {
+        play = false;
+      } else {
+        sessionStorage.setItem("introSeen", "1");
       }
-      var total = 0;
-      itemsEl.innerHTML = "";
-      cart.forEach(function (item, index) {
-        total += item.price;
-        var row = document.createElement("div");
-        row.className = "cart-row";
-        row.innerHTML = "<span>" + item.title + "</span><span>" + item.price + "</span>";
-        var btn = document.createElement("button");
-        btn.className = "btn";
-        btn.textContent = "Remove";
-        btn.onclick = function () {
-          cart.splice(index, 1);
-          localStorage.setItem("cart", JSON.stringify(cart));
-          render();
-        };
-        row.appendChild(btn);
-        itemsEl.appendChild(row);
-      });
-      totalEl.textContent = "Total: " + total;
+    } catch (e) {}
+
+    // Skip for people who've asked their device to reduce motion
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      play = false;
     }
 
-    render();
-  </script>
+    var html = SHOP_NAME;
+    if (play) {
+      html = SHOP_NAME.split("").map(function (c, i) {
+        return '<span class="ch" style="--i:' + i + '" aria-hidden="true">' +
+               (c === " " ? "&nbsp;" : c) + '</span>';
+      }).join("");
+    }
 
-</body>
-</html>
+    header.innerHTML =
+      '<a href="index.html" class="logo' + (play ? ' intro' : '') +
+      '" aria-label="' + SHOP_NAME + '">' + html + '</a>';
+  }
+
+  if (footer) {
+    var links = MENU.map(function (item) {
+      var href = item[0];
+      var label = item[1];
+      var extra = href === current ? ' aria-current="page"' : "";
+      // small counter next to Cart, filled in by cart.js
+      var count = href === "cart.html" ? ' <span data-cart-count hidden></span>' : "";
+      return '<a href="' + href + '"' + extra + '>' + label + count + '</a>';
+    }).join("");
+
+    footer.innerHTML =
+      '<nav aria-label="Main menu">' + links + '</nav>' +
+      '<p class="payments">We accept: ' + PAYMENTS.join(", ") + '</p>' +
+      '<p>A shop in a shed in Dream-NACH.</p>';
+  }
+})();
