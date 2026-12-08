@@ -3,7 +3,7 @@
   var footer = document.getElementById("site-footer");
 
   if (header) {
-    var name = "Mad Shopiee";
+    var name = "Dream-Nach";
     var play = true;
 
     // Only play once per visit
