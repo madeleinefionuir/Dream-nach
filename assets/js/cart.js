@@ -280,7 +280,7 @@
     const b = CONFIG.bank;
     if (b.iban || b.revolutTag) {
       anyMethod = true;
-      const ref = 'MS-' + Date.now().toString(36).toUpperCase();
+      const ref = 'DN-' + Date.now().toString(36).toUpperCase();
       const details = el('div', { class: 'bank-details', hidden: true });
       const rows = [
         ['Account name', b.accountName],
@@ -352,7 +352,7 @@
         createOrder: (data, actions) =>
           actions.order.create({
             purchase_units: [{
-              description: 'Mad Shopiee order',
+              description: 'Dream-nach order',
               amount: {
                 currency_code: CONFIG.currencyCode,
                 value: fmt(total),
