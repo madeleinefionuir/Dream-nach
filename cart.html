@@ -1,69 +1,45 @@
-/* Dream-nach - assets/js/layout.js
- * Fills <header id="site-header"> and <footer id="site-footer"> on every page.
- * Edit the name, menu or accepted payments once here and it changes everywhere.
- */
-(function () {
-  var SHOP_NAME = "Dream-nach";
 
-  var MENU = [
-    ["shop.html", "Shop"],
-    ["dream-nach.html", "Dream-nach"],
-    ["about.html", "About"],
-    ["contact.html", "Contact"],
-    ["policies.html", "Policies"],
-    ["cart.html", "Cart"]
-  ];
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  // Shown in the footer. Only list what you have really set up in cart.js / Stripe.
-  var PAYMENTS = ["Card", "Apple Pay", "Google Pay", "PayPal", "Bank transfer", "Revolut"];
+  <title>Cart — Dream-nach</title>
 
-  var header = document.getElementById("site-header");
-  var footer = document.getElementById("site-footer");
-  var current = location.pathname.split("/").pop() || "index.html";
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
 
-  if (header) {
-    var play = true;
+<body class="cart-page">
 
-    // Only play once per visit
-    try {
-      if (sessionStorage.getItem("introSeen")) {
-        play = false;
-      } else {
-        sessionStorage.setItem("introSeen", "1");
-      }
-    } catch (e) {}
+  <header id="site-header"></header>
 
-    // Skip for people who've asked their device to reduce motion
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      play = false;
-    }
+  <main class="cart">
 
-    var html = SHOP_NAME;
-    if (play) {
-      html = SHOP_NAME.split("").map(function (c, i) {
-        return '<span class="ch" style="--i:' + i + '" aria-hidden="true">' +
-               (c === " " ? "&nbsp;" : c) + '</span>';
-      }).join("");
-    }
+    <h1>Your shopping cart</h1>
 
-    header.innerHTML =
-      '<a href="index.html" class="logo' + (play ? ' intro' : '') +
-      '" aria-label="' + SHOP_NAME + '">' + html + '</a>';
-  }
+    <div id="cart-items"></div>
 
-  if (footer) {
-    var links = MENU.map(function (item) {
-      var href = item[0];
-      var label = item[1];
-      var extra = href === current ? ' aria-current="page"' : "";
-      // small counter next to Cart, filled in by cart.js
-      var count = href === "cart.html" ? ' <span data-cart-count hidden></span>' : "";
-      return '<a href="' + href + '"' + extra + '>' + label + count + '</a>';
-    }).join("");
+    <div class="cart-summary">
+      <p>
+        Total: <span id="cart-total">€0.00</span>
+      </p>
 
-    footer.innerHTML =
-      '<nav aria-label="Main menu">' + links + '</nav>' +
-      '<p class="payments">We accept: ' + PAYMENTS.join(", ") + '</p>' +
-      '<p>A shop in a shed in Dream-NACH.</p>';
-  }
-})();
+      <button id="checkout-button" type="button">
+        Checkout
+      </button>
+
+      <a href="shop.html">
+        Continue shopping
+      </a>
+    </div>
+
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/cart.js"></script>
+
+</body>
+</html>
